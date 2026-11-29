@@ -25,8 +25,30 @@
     lead: PAPERS.filter((p) => p.role === "first" || p.role === "cofirst").length,
     balance: PAPERS.filter((p) => p.topic === "balance").length,
     gait: PAPERS.filter((p) => p.topic === "gait").length,
-    assist: PAPERS.filter((p) => p.topic === "assist").length
+    assist: PAPERS.filter((p) => p.topic === "assist").length,
+    ptotal: PATENTS.length,
+    pgranted: PATENTS.filter((x) => x.status === "granted").length,
+    pinvention: PATENTS.filter((x) => x.type === "invention").length,
+    putility: PATENTS.filter((x) => x.type === "utility").length
   };
+
+  function patentItem(x, lang, showYear) {
+    const t = I18N[lang];
+    const num = [`${t["patent.app"]} ${esc(x.app)}`];
+    if (x.pub) num.push(`${t[x.type === "utility" ? "patent.grantno" : "patent.pub"]} ${esc(x.pub)}`);
+    const holder = "";
+    const first = x.first ? `<span class="role">${t["role.firstinv"]}</span>` : "";
+    return `<li class="paper">
+      ${showYear ? `<span class="paper-year">${x.year}</span>` : ""}
+      <div class="paper-body">
+        <span class="paper-title">${x[lang]}</span>
+        <span class="paper-meta">${num.join(" · ")}${holder}</span>
+        <span class="paper-tags"><span class="abbr">${t["ptype." + x.type]}</span><span class="status-tag ${x.status}">${t["patent." + x.status]}</span>${first}</span>
+      </div>
+    </li>`;
+  }
+
+  let patentFilter = "all";
 
   function authorsHTML(authors) {
     return esc(authors).replace(/S\. Zhang(#?)/, '<b class="me">S. Zhang$1</b>');
@@ -60,9 +82,8 @@
   function render(lang) {
     const t = I18N[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = document.body.dataset.page === "publications"
-      ? `${t["pubs.page.title"]} · ${lang === "zh" ? "张石生" : "Shisheng Zhang"}`
-      : t["meta.title"];
+    const pageKey = { publications: "pubs.page.title", patents: "patents.page.title" }[document.body.dataset.page];
+    document.title = pageKey ? `${t[pageKey]} · ${lang === "zh" ? "张石生" : "Shisheng Zhang"}` : t["meta.title"];
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
@@ -84,8 +105,25 @@
     const aw = document.getElementById("awards-list");
     if (aw) aw.innerHTML = AWARDS.map((a) => `<li><span class="h-year">${esc(a.year)}</span><span>${a[lang]}</span></li>`).join("");
 
-    const pt = document.getElementById("patents-list");
-    if (pt) pt.innerHTML = PATENTS.map((x) => `<li><span class="h-year">${esc(x.year)}</span><span class="h-body"><span>${x[lang]}</span><span class="h-meta">${esc(x.no)} · <span class="status ${x.status}">${t["patent." + x.status]}</span></span></span></li>`).join("");
+    const hp = document.getElementById("home-patents");
+    if (hp) hp.innerHTML = PATENTS.filter((x) => x.home).map((x) => patentItem(x, lang, true)).join("");
+
+    const ap = document.getElementById("all-patents");
+    if (ap) {
+      const list = PATENTS.filter((x) => patentFilter === "all" || x.type === patentFilter);
+      const years = [...new Set(list.map((x) => x.year))].sort((a, b) => b - a);
+      ap.innerHTML = years.map((y) => `<section class="year-group">
+          <h2 class="year">${y}</h2>
+          <ol class="paper-list">${list.filter((x) => x.year === y).map((x) => patentItem(x, lang, false)).join("")}</ol>
+        </section>`).join("");
+      document.querySelectorAll("[data-pfilter]").forEach((b) => {
+        const on = b.dataset.pfilter === patentFilter;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        const c = b.dataset.pfilter === "all" ? counts.ptotal : counts["p" + b.dataset.pfilter];
+        b.innerHTML = `${t["pfilter." + b.dataset.pfilter]} <span class="count">${c}</span>`;
+      });
+    }
 
     const pj = document.getElementById("projects-list");
     if (pj) pj.innerHTML = PROJECTS.map((x) => `<li><span class="h-year">${esc(x.period)}</span><span class="h-body"><span>${x[lang]}</span><span class="h-meta">${t["level." + x.level]} · ${lang === "zh" ? x.role_zh : x.role_en}</span></span></li>`).join("");
@@ -115,6 +153,12 @@
     if (lb) {
       lang = lb.dataset.langBtn;
       try { localStorage.setItem(STORE_KEY, lang); } catch (err) {}
+      render(lang);
+      return;
+    }
+    const pb = e.target.closest("[data-pfilter]");
+    if (pb) {
+      patentFilter = pb.dataset.pfilter;
       render(lang);
       return;
     }

@@ -140,20 +140,72 @@ const AWARDS = [
   { year: "2024", en: "Merit Student (2023–2024), University of Chinese Academy of Sciences", zh: "中国科学院大学三好学生（2023–2024 学年）" }
 ];
 
-/* 发明专利  status: "granted" 已授权 | "pending" 审查中 */
+/* 专利
+ *   type    : "invention"（发明专利） | "utility"（实用新型）
+ *   status  : "granted" 已授权 | "pending" 审查中 | "published" 已公开（发明专利申请已公布）
+ *   app     : 申请号；pub：公开号/授权公告号（没有就留空）
+ *   holder  : "siat" 深圳先进院 | "milebot" 迈步机器人 | "" 不显示
+ *   first   : true 表示第一发明人
+ *   home    : true 时显示在首页"专利"板块（建议 5 项）
+ */
 const PATENTS = [
-  { no: "CN202311334769.2", year: "2023", status: "granted",
-    en: "Compliant walking control technology for a self-balancing lower-limb exoskeleton robot",
-    zh: "一种自平衡下肢外骨骼机器人柔顺行走控制技术" },
-  { no: "CN202311335655.X", year: "2023", status: "pending",
-    en: "Anthropomorphic viscoelastic compliant control method for a lower-limb exoskeleton",
-    zh: "一种下肢外骨骼的拟人粘弹性柔顺控制方法" },
-  { no: "CN202511111317.7", year: "2025", status: "pending",
+  { year: 2025, app: "202511111317.7", pub: "", type: "invention", status: "pending", holder: "", first: false, home: true,
     en: "Stable walking development and control method for a self-balancing lower-limb exoskeleton",
     zh: "一种用于自平衡下肢外骨骼的稳定行走开发和控制方法" },
-  { no: "CN202511111318.1", year: "2025", status: "pending",
+  { year: 2025, app: "202511111318.1", pub: "", type: "invention", status: "pending", holder: "", first: false, home: true,
     en: "Natural individualized gait trajectory generation method for a lower-limb exoskeleton robot",
-    zh: "一种下肢外骨骼机器人的自然个性化步态轨迹生成方法" }
+    zh: "一种下肢外骨骼机器人的自然个性化步态轨迹生成方法" },
+  { year: 2023, app: "202311334769.2", pub: "", type: "invention", status: "granted", holder: "", first: false, home: true,
+    en: "Compliant walking control technology for a self-balancing lower-limb exoskeleton robot",
+    zh: "一种自平衡下肢外骨骼机器人柔顺行走控制技术" },
+  { year: 2023, app: "202311335655.X", pub: "", type: "invention", status: "pending", holder: "", first: false, home: true,
+    en: "Anthropomorphic viscoelastic compliant control method for a lower-limb exoskeleton",
+    zh: "一种下肢外骨骼的拟人粘弹性柔顺控制方法" },
+  { year: 2023, app: "202311340968.4", pub: "CN117493847A", type: "invention", status: "published", holder: "siat", first: false, home: true,
+    en: "Disturbance estimation method for a lower-limb exoskeleton",
+    zh: "一种下肢外骨骼的扰动估计方法" },
+  { year: 2023, app: "202311577489.4", pub: "CN117379747A", type: "invention", status: "published", holder: "milebot", first: true, home: false,
+    en: "Limb training method and device based on reference trajectory and impedance",
+    zh: "一种基于参考轨迹和阻抗的肢体训练方法及装置" },
+  { year: 2023, app: "202310559114.9", pub: "CN116672224A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Control method and device for a dorsiflexion-assist ankle exoskeleton robot",
+    zh: "一种背屈助力踝关节外骨骼机器人的控制方法及装置" },
+  { year: 2023, app: "202321197527.9", pub: "CN219681071U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Dorsiflexion-assist ankle exoskeleton robot",
+    zh: "一种背屈助力踝关节外骨骼机器人" },
+  { year: 2023, app: "202321040015.1", pub: "CN220481714U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Passive load-bearing exoskeleton robot",
+    zh: "一种无源负重的外骨骼机器人" },
+  { year: 2023, app: "202321009004.7", pub: "CN220074694U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Flip mechanism for the shank guard of an exoskeleton robot",
+    zh: "一种外骨骼机器人小腿挡板的翻转装置" },
+  { year: 2023, app: "202320888689.0", pub: "CN219380683U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Staged-assistance knee joint device and exoskeleton robot",
+    zh: "一种分阶段助力的膝关节装置及外骨骼机器人" },
+  { year: 2022, app: "202211618802.X", pub: "CN115813719A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Cable-driven upper-limb exoskeleton system",
+    zh: "一种绳牵引上肢外骨骼整机装置" },
+  { year: 2022, app: "202211618818.0", pub: "CN116392358A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Cable-driven upper-limb exoskeleton",
+    zh: "一种绳牵引上肢外骨骼" },
+  { year: 2022, app: "202211618794.9", pub: "CN116214490A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Cable-driven exoskeleton actuation device",
+    zh: "一种绳牵引外骨骼驱动装置" },
+  { year: 2022, app: "202211624243.3", pub: "CN115781652A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Cable-driven joint rotation mechanism",
+    zh: "一种绳牵引关节旋转结构" },
+  { year: 2022, app: "202223408784.0", pub: "CN218905398U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Cable-driven arm rotation mechanism",
+    zh: "一种绳牵引手臂旋转结构" },
+  { year: 2022, app: "202211557319.5", pub: "CN115723116A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Underactuated knee exoskeleton robot",
+    zh: "一种欠驱动膝关节外骨骼机器人" },
+  { year: 2022, app: "202211557322.7", pub: "CN115741643A", type: "invention", status: "published", holder: "milebot", first: false, home: false,
+    en: "Active–passive hybrid knee exoskeleton robot",
+    zh: "一种主被动结合式膝关节外骨骼机器人" },
+  { year: 2022, app: "202223218207.5", pub: "CN218747722U", type: "utility", status: "granted", holder: "milebot", first: false, home: false,
+    en: "Leg-length adjustment mechanism for an exoskeleton robot",
+    zh: "一种外骨骼机器人调节腿长机构" }
 ];
 
 /* 参与的科研项目 */
@@ -175,8 +227,18 @@ const PROJECTS = [
 /* 界面文字（中英对照） */
 const I18N = {
   en: {
+    "nav.patents": "Patents",
+    "patents.section": "Patents", "patents.full": "All patents →",
+    "patents.summary": "{ptotal} patents, of which {pgranted} have been granted.",
+    "patents.page.title": "Patents",
+    "patents.page.intro": "Chinese patents in reverse chronological order of filing date.",
+    "ptype.invention": "Invention", "ptype.utility": "Utility model",
+    "patent.published": "Published", "patent.app": "Appl. No.", "patent.pub": "Pub. No.", "patent.grantno": "Grant No.",
+    "holder.siat": "SIAT, CAS", "holder.milebot": "Shenzhen MileBot Robotics",
+    "role.firstinv": "First inventor",
+    "pfilter.all": "All", "pfilter.invention": "Invention", "pfilter.utility": "Utility model",
     "nav.honors": "Honors",
-    "honors.title": "Honors", "awards.title": "Awards", "patents.title": "Patents", "projects.title": "Research projects",
+    "honors.title": "Honors &amp; projects", "awards.title": "Awards", "patents.title": "Patents", "projects.title": "Research projects",
     "patent.granted": "Granted", "patent.pending": "Under examination",
     "level.national": "National", "level.provincial": "Provincial",
     "award.best": "Best Paper Finalist",
@@ -208,8 +270,18 @@ const I18N = {
     "footer.copy": "© 2026 Shisheng Zhang"
   },
   zh: {
+    "nav.patents": "专利",
+    "patents.section": "专利", "patents.full": "全部专利 →",
+    "patents.summary": "共 {ptotal} 项专利，其中已授权 {pgranted} 项。",
+    "patents.page.title": "专利",
+    "patents.page.intro": "按申请年份倒序排列。",
+    "ptype.invention": "发明专利", "ptype.utility": "实用新型",
+    "patent.published": "已公开", "patent.app": "申请号", "patent.pub": "公开号", "patent.grantno": "授权公告号",
+    "holder.siat": "中国科学院深圳先进技术研究院", "holder.milebot": "深圳市迈步机器人科技有限公司",
+    "role.firstinv": "第一发明人",
+    "pfilter.all": "全部", "pfilter.invention": "发明专利", "pfilter.utility": "实用新型",
     "nav.honors": "荣誉",
-    "honors.title": "荣誉与成果", "awards.title": "获奖荣誉", "patents.title": "发明专利", "projects.title": "参与科研项目",
+    "honors.title": "荣誉与项目", "awards.title": "获奖荣誉", "patents.title": "发明专利", "projects.title": "参与科研项目",
     "patent.granted": "已授权", "patent.pending": "审查中",
     "level.national": "国家级", "level.provincial": "省部级",
     "award.best": "最佳论文入围",
