@@ -256,6 +256,15 @@ const I18N = {
     "r3.title": "Wearable Augmentation Exoskeletons<span class=\"sub\">Lightweight compliant design and assistive control</span><span class=\"dof\">2 active DoFs (lower limb) · upper limb</span>",
     "r3.text": "Lightweight, compliant wearable exoskeletons for daily-life assistance of older adults and motor augmentation, including a 2-DoF single-source dual-drive flexible knee exoskeleton, hip and ankle assistive exoskeletons, and upper-limb and hand exoskeletons. Research covers rigid–flexible mechanism design, variable impedance control and human-in-the-loop optimization.",
     "r.papers": "{n} papers →",
+    "r.more": "Research details →",
+    "research.page.title": "Research",
+    "research.works": "Representative<br>work",
+    "abs.label": "Abstract",
+    "abs.more": "Read more",
+    "abs.less": "Show less",
+    "fig.from": "Figure from",
+    "back.research": "All research directions",
+    "jump.balance": "Self-balancing exoskeleton", "jump.gait": "Rehabilitation exoskeleton", "jump.assist": "Augmentation exoskeletons",
     "pubs.selected": "Selected<br>papers",
     "pubs.summary": "{total} papers, including {lead} SCI journal papers as first or co-first author.",
     "pubs.full": "Full list →",
@@ -299,6 +308,15 @@ const I18N = {
     "r3.title": "可穿戴增强外骨骼<span class=\"sub\">轻量化柔性结构与柔顺助力控制</span><span class=\"dof\">2 个主动自由度（下肢）· 上肢</span>",
     "r3.text": "面向老年人日常行走助力与人体运动能力增强，研究轻量化、柔顺化的可穿戴增强外骨骼，包括 2 个主动自由度的单源双驱柔性膝关节外骨骼、髋/踝关节助力外骨骼，以及上肢与手部外骨骼。研究内容包括刚柔耦合机构设计、变阻抗控制与人在回路优化。",
     "r.papers": "{n} 篇论文 →",
+    "r.more": "查看研究详情 →",
+    "research.page.title": "研究方向",
+    "research.works": "代表性<br>工作",
+    "abs.label": "摘要（英文）",
+    "abs.more": "展开全文",
+    "abs.less": "收起",
+    "fig.from": "图源",
+    "back.research": "全部研究方向",
+    "jump.balance": "自平衡下肢外骨骼", "jump.gait": "下肢康复外骨骼", "jump.assist": "可穿戴增强外骨骼",
     "pubs.selected": "代表性<br>论文",
     "pubs.summary": "已发表学术论文 {total} 篇，其中以第一/共同第一作者发表 SCI 论文 {lead} 篇。",
     "pubs.full": "全部论文 →",
@@ -313,3 +331,52 @@ const I18N = {
     "footer.copy": "© 2026 张石生"
   }
 };
+
+/* 研究方向页：每篇代表作的原理图与摘要（按 doi 关联 PAPERS），顺序即页面显示顺序 */
+const RESEARCH = [
+ {
+  "doi": "10.1109/TNSRE.2026.3695524",
+  "fig": "assets/img/papers/balance-gait-deviation.jpg",
+  "abstract": "The study reveals that neglecting the yaw-direction rotational friction moment of the support foot in a self-balancing lower-limb exoskeleton (SBLLER) causes gait trajectory deviation. However, conventional momentum compensation strategies are unsuitable for such waistless exoskeletons designed for motor dysfunction patients. Therefore, this paper proposes a multi-level stable walking control method to reduce the yaw axis deviation and ensure the stability of the gait during the walking of the human-exoskeleton system. Firstly, a car-table based model predictive control (MPC) method is used to generate a basically stable gait trajectory; secondly, the angular momentum controllers are designed as a supplement to MPC to improve the stability of the human-exoskeleton system in the pitch and yaw directions; then, comparative experiments are conducted to verify the advantages and disadvantages of the multi-level stable walking control method in walking on flat ground and carrying users with different body feature parameters. The proposed method was tested in an exploration experiment on four healthy subjects and one stroke patient using the AutoLEE-G3 SBLLER. The results showed that the method was feasible and effective for reducing yaw axis deviations during locomotion, improving the stability of the system, and achieving robust stable walking under the specific dynamic load conditions evaluated in this technical case report."
+ },
+ {
+  "doi": "10.1109/TASE.2026.3668388",
+  "fig": "assets/img/papers/balance-turning.jpg",
+  "abstract": "Self-balancing lower limb exoskeletons (SBLLE) hold the promise of helping individuals with diverse mobility impairments regain their ability to walk. Equipping exoskeletons with stable turning capabilities is crucial for their real-world application. This paper presents an effective control framework that enables stable turning motions in SBLLE without relying on external assistive devices. A turn-specific gait planner has been designed to generate stable reference gaits. Moreover, an adaptive variable impedance controller (AVIC) is introduced, which adjusts the center of mass (CoM) motion in real time to maintain balance during walking, even when carrying different patients. The proposed approach is validated through simulations, comparative studies, and multi-stage human-subject experiments with ten participants, ranging from healthy users to individuals with severe lower-limb motor impairment. Results consistently demonstrate stable turning performance, with the Zero Moment Point (ZMP) remaining within the support polygon during the entire walking process."
+ },
+ {
+  "doi": "10.1109/TASE.2024.3445886",
+  "fig": "assets/img/papers/rehab-igtg.jpg",
+  "abstract": "Existing research suggests that lower limb exoskeleton robots, when used for rehabilitation training based on the pre-stroke gait trajectories of stroke patients, may be more beneficial for gait rehabilitation. However, it’s challenging to obtain such personalized trajectories for specific patients. Therefore, this hypothesis is difficult to be verified. This paper introduces an Individualized Gait Trajectory Generation (IGTG) method based on Fast Fourier Transform (FFT) to approximate and regress pre-stroke gaits, along with conducting clinical rehabilitation validation trials. Initially, human gait trajectories are described using Fourier coefficients to construct gait features. Subsequently, a probabilistic mapping between these gait features and physical body parameters is established. Then, personalized gait trajectories are obtained by applying the inverse Fourier transform to the predicted gait features. The application of fast Fourier transform can reduce the number of the regression data points needed, decrease dependency on large datasets, and enhance the systematic robustness. This algorithm is trained using body parameters and gait trajectories collected from 128 healthy subjects. The algorithm is further applied to generate specific personalized trajectories for the 9 stroke patients. Clinical trial results indicate that rehabilitation training using these individualized gait trajectories reduces blood oxygen saturation (SpO2) and heart rate (HR) by up to 66.67% and 69.23% respectively compared to training with fixed trajectories."
+ },
+ {
+  "doi": "10.1109/TNSRE.2023.3298670",
+  "fig": "assets/img/papers/rehab-assessment.jpg",
+  "abstract": "The 6-min walk distance (6MWD) and the Fugl-Meyer assessment lower-limb subscale (FMA-LE) of the stroke patients provide the critical evaluation standards for the effect of training and guidance of the training programs. However, gait assessment for stroke patients typically relies on manual observation and table scoring, which raises concerns about wasted manpower and subjective observation results. To address this issue, this paper proposes an intelligent rehabilitation assessment method (IRAM) for rehabilitation assessment of the stroke patients based on sensor data of the lower limb exoskeleton robot. Firstly, the feature parameters of the patient were collected, including age, height, and duration, etc. The sensor data of the exoskeleton robot were also collected, including joint angle, joint velocity, and joint torque, etc. Secondly, a gait feature model was constructed to deduce the walking gait parameters of the patient according to the sensor data of the exoskeleton, including the support phase to swing phase ratio, step length and leg lift height of the patient, etc. Then, the 6MWD and FMA-LE values were collected by traditional methods, feature parameters, gait parameters and human-machine interaction parameters (joint torque) of the patient were adopted to train the rehabilitation assessment model. Finally, the assessment model was trained by a machine-learning based algorithm. The new stroke patients’ the 6MWD and FMA-LE values can be predicted by the trained model. The experimental results present that the prediction accuracy for the 6MWD and FMA-LE values reach to 85.19% and 92.66%, respectively."
+ },
+ {
+  "doi": "10.1109/TMRB.2022.3194360",
+  "fig": "assets/img/papers/rehab-gdcm.jpg",
+  "abstract": "Exoskeleton robots play an essential role in the gait rehabilitation of lower limbs in stroke patients. Existing lower limb exoskeleton robots commonly employ reference trajectories to perform gait rehabilitation training for patients. However, a significant gait deviation may occur between the gait trajectory of the wearer and the reference trajectory due to the following reasons. They are the physically flexible connection and the applied compliance control strategy between the wearer and the exoskeleton. This paper proposes a gait deviation correction method (GDCM) to decrease the gait deviation for lower limb exoskeleton robots. First, the gait curves of the exoskeleton and the wearer were obtained by using the clinical gait analysis (CGA) curve as a reference trajectory for the exoskeleton. Then, a gait correction model was trained by a database containing the CGA curve, the gait trajectory of both the exoskeleton and wearer obtained from 15 participants, and their body feature parameters such as height, weight, and hip-length. Finally, the gait correction model was introduced into the control system to modify the input trajectory of the exoskeleton. The experimental results showed that the gait trajectories of the wearer’s hip and knee after correction were closer to the CGA curve than without modification. The minor gait trajectory deviation should lead to a better efficacy of the training with the robot if the reference trajectory is assumed to be optimal."
+ },
+ {
+  "doi": "10.34133/cbsystems.0576",
+  "fig": "assets/img/papers/assist-knee.jpg",
+  "abstract": "The knees, as important parts in daily locomotion, carry the body weight and provide stability and flexibility. With the degradation of muscle and endurance, the elders get weak knee strength, which heavily affects their life quality. To address this issue, a single-source dual-drive flexible knee assistive exoskeleton is explored to assist the elders in their daily locomotion. Firstly, a single-source dual-drive architecture is designed. The left and right knee are controlled by single electric motor with clutch. It reduces the weight of exoskeleton and has the potential to enhance interaction safety and comfort with cable-driven and elastic elements. Secondly, a cyclic locomotion pattern recognition (LPR) methodology for daily walking situation is provided, adopted with a dual detection strategy fused with finite state machine and fuzzy control. Daily walking situations, e.g., level walking (LW), ramp ascending (RA), ramp descending (RD), stair ascending (SA), and stair descending (SD), could be recognized accurately and precisely. Finally, a time-shared assistive torque control strategy with finite state is conducted to effectively provide suitable auxiliary torque in various walking environments based on locomotion patterns. Three young participants and 3 elder participants participate in outdoor LPR experiments in real-world environment and indoor energy loss experiments. The initial experiment results indicate that the average precision of LPR reaches 98.89%, and the average metabolic cost and surface electromyography signals reduce as much as 28.20% and 67.33%, respectively, with the assistance of exoskeleton."
+ },
+ {
+  "doi": "10.1109/TMRB.2026.3733182",
+  "fig": "assets/img/papers/assist-hip.jpg",
+  "abstract": "The hip joint serves as a pivotal hub for power output and postural stability control in human gait, providing the primary propulsive and supportive functions during walking. Age-related declines in muscle strength and endurance can compromise hip function in older adults, thereby significantly impairing their daily walking ability. To explore the initial feasibility of anomaly-aware individualized walking assistance, this paper proposes a preliminary proof-of-concept variable impedance control (VIC) framework for a hip exoskeleton that integrates physiological-gait fusion with human-in-the-loop (HIL) optimization. First, a long short-term memory (LSTM)-based variational autoencoder (VAE) is employed to learn individualized physiological-gait fusion representations, generating anomaly scores to characterize fatigue accumulation and gait-deviation trends. Second, HIL optimization is introduced to search for optimal individualized assistance parameters within a limited number of iterations, balancing physiological workload and interaction comfort. Finally, VIC generates assistive torque, with impedance gains regulated in real-time based on risk feedback to suppress conflicts and ensure smooth, safe assistance output. Seven young adults and two older adults participated in a laboratory-based experiment. Results indicate that the proposed LSTM-VAE can discriminate normal from abnormal gait patterns. Moreover, during assisted walking with the hip exoskeleton, surface electromyography (sEMG) amplitudes in the Tibialis Anterior (TA) and Gastrocnemius (GAS) exhibited maximum reductions of 23.2% and 25.0%, respectively, relative to walking without wearing the exoskeleton."
+ },
+ {
+  "doi": "10.1109/TASE.2026.3748301",
+  "fig": "assets/img/papers/assist-hand.jpg",
+  "abstract": "Hand exoskeletons have been proven effective for hand rehabilitation. However, achieving both lightweight portability and personalized rehabilitation training remains a challenge. This paper presents a portable hand rehabilitation exoskeleton glove designed to assist patients with hand dysfunctions in home-based rehabilitation. The glove integrates a twisted string actuation (TSA) system with passive elastic ropes, featuring a modular design and customizable rehabilitation modes. It offers key advantages, including lightweight construction, ease of wear, and effective motion assistance. Preliminary single-case results from one patient with radial nerve injury and one healthy participant suggest that, in the patient, wearing the TSA Hand Exoskeleton (THEX) increased fingertip force by an average of 6.3 N, improved finger movement trajectories, increased joint range of motion (ROM) by an average of 268.2% compared to the non-wearing condition, and supported the completion of some activities of daily living (ADLs)."
+ },
+ {
+  "doi": "10.1109/TMRB.2026.3712801",
+  "fig": "assets/img/papers/assist-ankle.jpg",
+  "abstract": "The ankle joint is the core hub of human walking and bears the gait load. Its flexibility and stability are crucial to balance walking efficiency, and damage prevention. Insufficient dorsiflexion torque can significantly reduce walking efficiency and stability. Therefore, this paper designs an ankle exoskeleton to assist dorsiflexion motion. Firstly, the system adopts a rigid-flexible integrated structural design, meeting the wearer’s rigid support while reducing the quality of the exoskeleton system and increasing the flexibility to the wearer. Meanwhile, a cable-driven and load alignment transmission structure was designed to improve interaction comfort and data acquisition accuracy. Secondly, a multi-sensor feature-level perception system fused with hidden markov models (HMM) is proposed to accurately identify different gait types. Finally, an impedance control strategy based on force-position feedback is constructed to provide suitable assistive moments for users to walk at different velocities. Four subjects participated in surface electromyography (sEMG) and metabolic cost experiments. Experimental results show that exoskeleton equipment achieves precise assisting ranges, and the Rate of Change with average dorsiflexion sEMG signal and metabolic cost reduction with exoskeleton assistance is 18.52% and 11.49% respectively compared with unwearing conditions."
+ }
+];

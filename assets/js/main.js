@@ -77,12 +77,36 @@
     </li>`;
   }
 
+  function researchCard(r, lang) {
+    const t = I18N[lang];
+    const p = PAPERS.find((x) => x.doi === r.doi);
+    if (!p) return "";
+    const role = p.role ? `<span class="role">${t["role." + p.role]}</span>` : "";
+    return `<li class="rcard">
+      <figure class="rcard-fig">
+        <a href="${esc(r.fig)}" target="_blank" rel="noopener"><img src="${esc(r.fig)}" alt="${esc(p.title)}" loading="lazy"></a>
+        <figcaption>${t["fig.from"]}: ${esc(p.abbr)} ${p.year}</figcaption>
+      </figure>
+      <div class="rcard-body">
+        <span class="rcard-year">${p.year}</span>
+        <h4 class="rcard-title">${esc(p.title)}</h4>
+        <span class="paper-meta">${authorsHTML(p.authors)} · <i>${esc(p.venue)}</i></span>
+        <div class="abs">
+          <span class="abs-label">${t["abs.label"]}</span>
+          <p class="abs-text" lang="en">${esc(r.abstract)}</p>
+          <button type="button" class="abs-toggle" data-more="${t["abs.more"]}" data-less="${t["abs.less"]}">${t["abs.more"]}</button>
+        </div>
+        <span class="paper-tags"><span class="abbr">${esc(p.abbr)}</span>${role}${linksHTML(p)}</span>
+      </div>
+    </li>`;
+  }
+
   let currentFilter = "all";
 
   function render(lang) {
     const t = I18N[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    const pageKey = { publications: "pubs.page.title", patents: "patents.page.title" }[document.body.dataset.page];
+    const pageKey = { publications: "pubs.page.title", patents: "patents.page.title", research: "research.page.title" }[document.body.dataset.page];
     document.title = pageKey ? `${t[pageKey]} · ${lang === "zh" ? "张石生" : "Shisheng Zhang"}` : t["meta.title"];
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -125,6 +149,11 @@
       });
     }
 
+    document.querySelectorAll(".rcards[data-topic]").forEach((ol) => {
+      ol.innerHTML = RESEARCH.filter((r) => { const p = PAPERS.find((x) => x.doi === r.doi); return p && p.topic === ol.dataset.topic; })
+        .map((r) => researchCard(r, lang)).join("");
+    });
+
     const pj = document.getElementById("projects-list");
     if (pj) pj.innerHTML = PROJECTS.map((x) => `<li><span class="h-year">${esc(x.period)}</span><span class="h-body"><span>${x[lang]}</span><span class="h-meta">${t["level." + x.level]} · ${lang === "zh" ? x.role_zh : x.role_en}</span></span></li>`).join("");
 
@@ -156,6 +185,13 @@
       render(lang);
       return;
     }
+    const at = e.target.closest(".abs-toggle");
+    if (at) {
+      const box = at.closest(".abs");
+      const open = box.classList.toggle("open");
+      at.textContent = open ? at.dataset.less : at.dataset.more;
+      return;
+    }
     const pb = e.target.closest("[data-pfilter]");
     if (pb) {
       patentFilter = pb.dataset.pfilter;
@@ -174,4 +210,10 @@
   if (["balance", "gait", "assist"].includes(hash)) currentFilter = hash;
 
   render(lang);
+
+  // 研究方向页：内容由脚本生成，渲染后再跳到 #锚点
+  if (document.body.dataset.page === "research" && location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
 })();
